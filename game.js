@@ -494,8 +494,10 @@ function drawError() {
 // Shared Frenzy-style combo scoring for Frenzy and Cheat.
 // Every valid tap raises the bonus; faster tapping outpaces its timed decay.
 function awardFrenzyScore() {
-  // No fixed bonus ceiling: the multiplier can climb past 5x.
-  bonus += 8;
+  // Frenzy is capped at 5x; Cheat keeps its uncapped multiplier.
+  bonus = gameMode === "frenzy"
+    ? Math.min(100, bonus + 8)
+    : bonus + 8;
 
   Calculatescore();
 }
